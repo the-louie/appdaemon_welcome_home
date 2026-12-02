@@ -7,7 +7,7 @@ welcome_home:
   bedroom_area: Sovrum                      # Bermuda area that means "in the bedroom"
   driveway_person: binary_sensor.uppfarten_person_occupancy_2
   area_override:                            # lights with no HA area, for the room stagger
-    light.bankbelysning: koket
+    light.bankbelysning: 08fc30f6113e11eba4eaebf8f006fb92   # area id of Köket
   dry_run: false                            # true: log what it would do, switch nothing
   # Defaults (seconds / metres), change only with a reason:
   # min_away_s: 900, in_bed_hold_s: 180, min_on_s: 300, cap_s: 7200, reassert_s: 960,
