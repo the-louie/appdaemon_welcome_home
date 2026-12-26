@@ -5,24 +5,24 @@ welcome_home:
   state_file: /conf/welcome_home/state.json # survives an AppDaemon restart
   time_state_entity: irisone.time_state     # acts only while this is "night"
   bedroom_area: Sovrum                      # Bermuda area that means "in the bedroom"
-  driveway_person: binary_sensor.uppfarten_person_occupancy_2
+  driveway_person: binary_sensor.driveway_person_occupancy
   area_override:                            # lights with no HA area, for the room stagger
-    light.bankbelysning: 08fc30f6113e11eba4eaebf8f006fb92   # area id of Köket
+    light.kitchen_counter: 0123456789abcdef0123456789abcdef   # area id of the kitchen
   dry_run: false                            # true: log what it would do, switch nothing
   # Defaults (seconds / metres), change only with a reason:
   # min_away_s: 900, in_bed_hold_s: 180, min_on_s: 300, cap_s: 7200, reassert_s: 960,
   # approach_m: 3000, approach_fresh_s: 900, room_delay_min: 60, room_delay_max: 300,
   # light_delay_min: 2, light_delay_max: 5
   persons:
-    louie:
-      person: person.anders_green
-      tracker: device_tracker.pixel_9_pro          # GPS position for the driveway check
-      ble: device_tracker.louies_lur_bermuda
-      charging: sensor.pixel_9_pro_battery_state
-      area: sensor.louies_lur_bermuda_area
-    kicki:
-      person: person.kicki
-      tracker: device_tracker.angelinas_iphone_2025
-      charging: sensor.angelinas_iphone_2025_battery_state
-      # area: add when her iPhone is in Bermuda (H-60). Without it she is never "in bed",
-      # so with her home the lights go off at the cap.
+    anna:
+      person: person.anna
+      tracker: device_tracker.phone_a          # GPS position for the driveway check
+      ble: device_tracker.phone_a_bermuda
+      charging: sensor.phone_a_battery_state
+      area: sensor.phone_a_bermuda_area
+    bo:
+      person: person.bo
+      tracker: device_tracker.phone_b
+      charging: sensor.phone_b_battery_state
+      # area: add when the phone is in Bermuda. Without it Bo is never "in bed",
+      # so with Bo home the lights go off at the cap.
